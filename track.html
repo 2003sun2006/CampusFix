@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Issues - CampusFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>🎓 CampusFix</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report Issue</a>
+            <a href="track.html">Track Issue</a>
+        </nav>
+    </header>
+
+    <section class="features">
+        <h2>Track Your Issues</h2>
+        <p>Check the status of your submitted campus complaints.</p>
+
+        <div id="reportList"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

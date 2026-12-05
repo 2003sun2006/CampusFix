@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusFix Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🎓 CampusFix</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="features">
+    <h2>Student Registration</h2>
+
+    <div class="card">
+        <form onsubmit="registerUser(event)">
+            <p>Full Name</p>
+            <input type="text" id="regName" required>
+
+            <p>Email</p>
+            <input type="email" id="regEmail" required>
+
+            <p>Password</p>
+            <input type="password" id="regPassword" required>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

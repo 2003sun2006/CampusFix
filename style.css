@@ -1,0 +1,208 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #F7F9FC;
+    color: #12315B;
+}
+
+/* Navigation */
+header {
+    background: white;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+}
+
+header h2 {
+    font-size: 30px;
+    color: #12315B;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #12315B;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 60px;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #0866E9;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #52617D;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #0866E9;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.secondary {
+    background: white;
+    color: #0866E9;
+    border: 2px solid #0866E9;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+/* Features */
+.features {
+    padding: 50px 60px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 350px;
+    padding: 35px 25px;
+    border-radius: 18px;
+    border: 1px solid #E2EAF5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #52617D;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background: #12315B;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    margin-top: 40px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin: 8px;
+}
+.card {
+    background: white;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.card input,
+.card select,
+.card textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.card textarea {
+    height: 110px;
+}
+
+.card button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #1d4ed8;
+}
+.badge {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+#adminReportList,
+#reportList {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+#adminReportList .card,
+#reportList .card {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding: 18px !important;
+    border-radius: 12px;
+}

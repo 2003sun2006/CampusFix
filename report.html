@@ -1,0 +1,57 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue - CampusFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>🎓 CampusFix</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report Issue</a>
+        </nav>
+    </header>
+
+    <section class="features">
+        <h2>Report a Campus Issue</h2>
+        <p>Tell us about the problem. We'll help make your campus better!</p>
+
+        <form class="card" onsubmit="submitReport(event)">
+            <p>Issue Title</p>
+            <input type="text" id="title" placeholder="Enter issue title" required>
+
+            <p>Category</p>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Electricity</option>
+                <option>Water</option>
+                <option>Cleanliness</option>
+                <option>Classroom</option>
+                <option>Other</option>
+            </select>
+
+            <p>Location</p>
+            <input type="text" id="location" placeholder="Where is the issue?" required>
+
+            <p>Description</p>
+            <textarea id="description" placeholder="Describe the problem..." required></textarea>
+
+            <button type="submit" class="btn btn-primary">Submit Report</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+   </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h2>🎓 CampusFix</h2>
+        <nav>
+            <a href="#" onclick="logoutUser()">Logout</a>
+            <a href="admin.html">Admin</a>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report Issue</a>
+            <a href="track.html">Track Issue</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Campus,<br>
+                <span>Our Priority</span>
+            </h1>
+
+            <p>
+                Report issues, track progress and help make
+                your campus a better place.
+            </p>
+
+            <button onclick="window.location.href='report.html'">
+                Report an Issue →
+            </button>
+
+            <button class="secondary" onclick="learnMore()">
+                Learn More
+            </button>
+        </div>
+
+        <div class="hero-image">
+            <img src="image.png" alt="College Campus">
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>Why Choose CampusFix?</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>⚡ Quick Reporting</h3>
+                <p>Report campus problems easily and quickly.</p>
+            </div>
+
+            <div class="card">
+                <h3>📍 Real-Time Tracking</h3>
+                <p>Track your complaints and their status.</p>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ Better Campus</h3>
+                <p>Help create a cleaner and safer campus.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🎓 CampusFix</h2>
+        <p>Making our campus better, one report at a time.</p>
+        <p>© 2026 CampusFix. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+    <section id="about">
+        <h2>About CampusFix</h2>
+        <p>
+            CampusFix helps students report campus issues
+            and track their complaints easily.
+        </p>
+    </section>
+    
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: campusfix@gmail.com</p>
+        <p>We are here to help students!</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
