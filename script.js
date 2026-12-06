@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://campusfix-backend-nine.vercel.app";
 function showMessage(message, type = "success") {
     let oldMessage = document.getElementById("campusMessage");
 
@@ -79,7 +79,7 @@ async function displayReports() {
     if (!reportList) return;
 
     try {
-        let response = await fetch("http://localhost:5000/api/reports");
+        let response = await fetch("const API_BASE_URL = "https://campusfix-backend-nine.vercel.app";/api/reports");
         let reports = await response.json();
 
         if (!response.ok) {
@@ -205,7 +205,7 @@ async function registerUser(event) {
     let password = document.getElementById("regPassword").value;
 
     try {
-        let response = await fetch("http://localhost:5000/api/register", {
+        let response = await fetch("https://campusfix-backend-nine.vercel.app/api/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -242,7 +242,7 @@ async function loginUser(event) {
     let password = document.getElementById("loginPassword").value;
 
     try {
-        let response = await fetch("http://localhost:5000/api/login", {
+        let response = await fetch("https://campusfix-backend-nine.vercel.app/api/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
