@@ -1,23 +1,15 @@
 
-const mysql = require("mysql2/promise");
+const mongoose = require("mongoose");
 require("dotenv").config();
 
-const db = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: process.env.DB_PORT,
-    waitForConnections: true,
-    connectionLimit: 10
-});
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGODB_URI);
+        console.log("CampusFix MongoDB Connected Successfully!");
+    } catch (error) {
+        console.error("MongoDB Connection Failed:", error.message);
+        process.exit(1);
+    }
+};
 
-module.exports = db;
-db.getConnection()
-    .then(connection => {
-        console.log("CampusFix MySQL Connected Successfully!");
-        connection.release();
-    })
-    .catch(error => {
-        console.log("Database Connection Failed:", error.message);
-    });
+module.exports = connectDB;

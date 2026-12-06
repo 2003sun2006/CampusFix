@@ -1,3 +1,4 @@
+const API_BASE_URL = "http://localhost:5000";
 function showMessage(message, type = "success") {
     let oldMessage = document.getElementById("campusMessage");
 
@@ -42,7 +43,7 @@ async function submitReport(event) {
     let user = JSON.parse(localStorage.getItem("loggedInUser"));
 
     try {
-        let response = await fetch("http://localhost:5000/api/reports", {
+        let response = await fetch(`${API_BASE_URL}/api/reports`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -112,13 +113,19 @@ async function displayReports() {
     }
 }
 
+
 async function displayAdminReports() {
     let list = document.getElementById("adminReportList");
 
     if (!list) return;
 
     try {
-        let response = await fetch("http://localhost:5000/api/reports");
+        let response = await fetch(`${API_BASE_URL}/api/admin/reports`, {
+            headers: {
+                "Authorization": `Bearer ${localStorage.getItem("campusToken")}`
+            }
+        });
+
         let reports = await response.json();
 
         if (!response.ok) {
@@ -146,7 +153,7 @@ async function displayAdminReports() {
                 <p>Location: ${report.location}</p>
                 <p>Description: ${report.description}</p>
                 <p>Status: ${report.status}</p>
-                <button onclick="resolveReport(${report.id})">
+                <button onclick="resolveReport('${report.id}')">
                     Mark as Resolved
                 </button>
             `;
@@ -161,10 +168,11 @@ async function displayAdminReports() {
 
 async function resolveReport(id) {
     try {
-        let response = await fetch(`http://localhost:5000/api/reports/${id}`, {
+        let response = await fetch(`${API_BASE_URL}/api/reports/${id}`, {
             method: "PUT",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("campusToken")}`
             },
             body: JSON.stringify({
                 status: "Resolved"
@@ -184,14 +192,10 @@ async function resolveReport(id) {
         showMessage("Could not update report status.", "error");
     }
 }
+
 if (document.getElementById("adminReportList")) {
     displayAdminReports();
-}
-
-
-
-
-
+}    
 
 async function registerUser(event) {
     event.preventDefault();
@@ -280,19 +284,34 @@ function logoutUser() {
     window.location.href = "login.html";
 }
 
-function adminLogin(event) {
+
+async function adminLogin(event) {
     event.preventDefault();
 
-    let username = document.getElementById("adminUsername").value;
+    let email = document.getElementById("adminUsername").value;
     let password = document.getElementById("adminPassword").value;
 
-    if (username === "admin" && password === "admin123") {
-        localStorage.setItem("adminLoggedIn", "true");
+    try {
+        let response = await fetch(`${API_BASE_URL}/api/admin-login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
 
-        showMessage("Admin Login Successful!");
+        let data = await response.json();
 
-        window.location.href = "admin.html";
-    } else {
-        showMessage("Invalid Admin Username or Password!", "error");
+        if (response.ok) {
+            localStorage.setItem("adminLoggedIn", "true");
+            localStorage.setItem("campusToken", data.token);
+
+            showMessage("Admin Login Successful!");
+            window.location.href = "admin.html";
+        } else {
+            showMessage(data.message, "error");
+        }
+    } catch (error) {
+        showMessage("Cannot connect to server!", "error");
     }
 }

@@ -1,8 +1,9 @@
+
 require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
-const db = require("./db");
+const connectDB = require("./db");
 const routes = require("./routes");
 
 const app = express();
@@ -21,8 +22,14 @@ app.get("/api/test", (req, res) => {
     res.json({ message: "CampusFix API is working!" });
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`CampusFix running at http://localhost:${PORT}`);
-});
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`CampusFix running on port ${PORT}`);
+    });
+};
+
+startServer();
