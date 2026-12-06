@@ -79,7 +79,7 @@ async function displayReports() {
     if (!reportList) return;
 
     try {
-        let response = await fetch("const API_BASE_URL = "https://campusfix-backend-nine.vercel.app";/api/reports");
+        let response = await fetch(`${API_BASE_URL}/api/reports`);
         let reports = await response.json();
 
         if (!response.ok) {
