@@ -3,10 +3,11 @@
 <html lang="en">
 <head>
     <script>
-    if (!localStorage.getItem("loggedInUser")) {
-        window.location.href = "login.html";
-    }
-</script>
+        if (!localStorage.getItem("loggedInUser")) {
+            window.location.href = "login.html";
+        }
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Issues - CampusFix</title>
@@ -24,12 +25,74 @@
     </header>
 
     <section class="features">
-        <h2>Track Your Issues</h2>
-        <p>Check the status of your submitted campus complaints.</p>
 
+        <h2>My Track Issue Dashboard</h2>
+        <p>Track and monitor all your submitted campus complaints.</p>
+
+        <!-- Complaint Overview -->
+        <h3>Complaint Overview</h3>
+
+        <div style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        ">
+
+            <div class="card shadow-sm p-3">
+                <h2 id="studentTotalCount">0</h2>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="studentPendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="studentAssignedCount">0</h2>
+                <p>Assigned</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="studentFixedCount">0</h2>
+                <p>Fixed</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="studentInvalidCount">0</h2>
+                <p>Invalid</p>
+            </div>
+
+        </div>
+
+        <!-- Search and Filter -->
+        <h3>My Complaints</h3>
+
+        <input
+            type="text"
+            id="complaintSearch"
+            placeholder="Search complaints..."
+            style="width:100%; padding:12px; margin:10px 0;"
+        >
+
+        <select
+            id="complaintFilter"
+            style="width:100%; padding:12px; margin:10px 0;"
+        >
+            <option value="All">All Complaints</option>
+            <option value="Created">Pending</option>
+            <option value="Assigned">Assigned</option>
+            <option value="Fixed">Fixed</option>
+            <option value="Invalid">Invalid</option>
+        </select>
+
+        <!-- Complaint List -->
         <div id="reportList"></div>
+
     </section>
 
     <script src="script.js"></script>
-<body onload="displayReports()"></body>
+
+</body>
 </html>

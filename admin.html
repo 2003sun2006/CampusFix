@@ -2,11 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <script>
-    if (localStorage.getItem("adminLoggedIn") !== "true") {
-        window.location.href = "admin-login.html";
-    }
-</script>
+    <script>
+        if (localStorage.getItem("adminLoggedIn") !== "true") {
+            window.location.href = "admin-login.html";
+        }
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - CampusFix</title>
@@ -27,6 +28,39 @@
         <h2>Admin Dashboard</h2>
         <p>View and manage all campus complaints.</p>
 
+        <h3>Complaint Overview</h3>
+
+        <div id="complaintSummary"
+             style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; margin:20px 0;">
+
+            <div class="card shadow-sm p-3">
+                <h2 id="totalCount">0</h2>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="assignedCount">0</h2>
+                <p>Assigned</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="fixedCount">0</h2>
+                <p>Fixed</p>
+            </div>
+
+            <div class="card shadow-sm p-3">
+                <h2 id="invalidCount">0</h2>
+                <p>Invalid</p>
+            </div>
+
+        </div>
+
+        <h3>All Complaints</h3>
         <div id="adminReportList"></div>
     </section>
 
